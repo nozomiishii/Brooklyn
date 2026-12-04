@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.3.3](https://github.com/nozomiishii/Brooklyn/compare/v2.3.2...v2.3.3) (2026-12-04)
+
+
+### Bug Fixes
+
+* handle empty head_commit message in homebrew-update ([#223](https://github.com/nozomiishii/Brooklyn/issues/223)) ([c16a548](https://github.com/nozomiishii/Brooklyn/commit/c16a548a4411ad9ff0746cbb3780ee4dc8a7b7d1))
+
+
+### Miscellaneous
+
+* add pull request template ([#225](https://github.com/nozomiishii/Brooklyn/issues/225)) ([c99f6cd](https://github.com/nozomiishii/Brooklyn/commit/c99f6cd2c4178d99ebf3fbe370ae4115e6c3a8af))
+* update 1password/op docker tag to v2.43.0 ([#227](https://github.com/nozomiishii/Brooklyn/issues/227)) ([88f0aa3](https://github.com/nozomiishii/Brooklyn/commit/88f0aa3460ced54e24a150e5f4b263b9861a39b8))
+* update dependency xcodegen to v2.49.0 ([#224](https://github.com/nozomiishii/Brooklyn/issues/224)) ([1b12282](https://github.com/nozomiishii/Brooklyn/commit/1b1228273f594bc06fb8820c5c4487bcd4f1497b))
+* update jdx/mise-action action to v5.4.0 ([#226](https://github.com/nozomiishii/Brooklyn/issues/226)) ([5608c6e](https://github.com/nozomiishii/Brooklyn/commit/5608c6e540cf9f529e7c4b4e7395ab3d4b44ed3d))
+* update nozomiishii/workflows action to v4.5.2 ([#221](https://github.com/nozomiishii/Brooklyn/issues/221)) ([4a7f6a2](https://github.com/nozomiishii/Brooklyn/commit/4a7f6a2d1a695ab56eefaf947cd2ae3d4ffaabd9))
+
 ## [2.3.2](https://github.com/nozomiishii/Brooklyn/compare/v2.3.1...v2.3.2) (2026-11-27)
 
 
