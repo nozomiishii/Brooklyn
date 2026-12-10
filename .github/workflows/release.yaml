@@ -69,7 +69,7 @@ jobs:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
           REPO_URL: ${{ github.repository }}
         run: |
-          npx --yes release-please@17.11.2 github-release \
+          npx --yes release-please@17.12.0 github-release \
             --repo-url="${REPO_URL}" \
             --config-file=.github/.release-please-config.json \
             --manifest-file=.github/.release-please-manifest.json \
@@ -322,7 +322,7 @@ jobs:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
           REPO_URL: ${{ github.repository }}
         run: |
-          npx --yes release-please@17.11.2 release-pr \
+          npx --yes release-please@17.12.0 release-pr \
             --repo-url="${REPO_URL}" \
             --config-file=.github/.release-please-config.json \
             --manifest-file=.github/.release-please-manifest.json \
