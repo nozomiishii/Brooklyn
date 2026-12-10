@@ -3,18 +3,18 @@
 lockfile_version = 3
 
 [[tools.swiftformat]]
-version = "0.64.7"
+version = "0.64.8"
 backend = "github:nicklockwood/SwiftFormat"
-specifiers = ["0.64.7"]
+specifiers = ["0.64.8"]
 
 [tools.swiftformat.options]
 no_app = "true"
 
 [tools.swiftformat."platforms.macos-arm64"]
-checksum = "sha256:e82e224325cbd3403fc7b68caf6c917926dc106de3af875fca4b87e3c4634038"
+checksum = "sha256:0e72c4bbd35c795723fcb1d9baf672eecac1a9569fed1bd8afc2f79f0c0ce67b"
 checksum_source = "mise-versions"
-url = "https://github.com/nicklockwood/SwiftFormat/releases/download/0.64.7/swiftformat.zip"
-url_api = "https://api.github.com/repos/nicklockwood/SwiftFormat/releases/assets/747332879"
+url = "https://github.com/nicklockwood/SwiftFormat/releases/download/0.64.8/swiftformat.zip"
+url_api = "https://api.github.com/repos/nicklockwood/SwiftFormat/releases/assets/842326351"
 
 [[tools.swiftlint]]
 version = "0.65.1"
