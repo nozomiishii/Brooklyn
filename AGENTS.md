@@ -21,7 +21,7 @@ project.yaml で定義する。
 
 | ターゲット | 役割 |
 | --- | --- |
-| Brooklyn | ホストアプリ (`Brooklyn.app`)。extension を安定したパスで持ち運び、起動時に pluginkit へ登録する |
+| Brooklyn | ホストアプリ（`Brooklyn.app`）。extension を安定したパスで持ち運び、起動時に pluginkit へ登録する |
 | BrooklynExtension | スクリーンセーバー本体の App Extension。`NSExtensionPointIdentifier: com.apple.screensaver` でシステムに登録され、独立した sandboxed プロセスで動く |
 | Canvas | デバッグ用 macOS アプリ。ウィンドウ内でスクリーンセーバーを表示する |
 | BrooklynTests | ユニットテスト |
@@ -61,7 +61,7 @@ Brooklyn.app
 
 Apple 純正 saver が全て同じ構成のため安定しているが、macOS 更新時は動作確認する。この構成を選んだ経緯は [saver をやめアプリ + ScreenSaver App Extension で配布する](<docs/decisions/saver をやめアプリ + ScreenSaver App Extension で配布する.md>)にある。
 
-### appex の実挙動 (macOS 26 実測)
+### appex の実挙動（macOS 26 実測）
 
 変更時はテストで regression を確認する。
 
@@ -79,9 +79,9 @@ legacy の ScreenSaverEngine は appex を起動しない。
 
 ### Swift 6 Strict Concurrency
 
-- `BrooklynManager`, `Database`, `ConfigureSheetViewModel`, `ExtensionRegistrar` は `@MainActor`
-- NotificationCenter オブザーバーは `nonisolated(unsafe)` で保持
-- 通知コールバックから `@MainActor` メソッドを呼ぶ際は `MainActor.assumeIsolated` を使用
+- `BrooklynManager`、`Database`、`ConfigureSheetViewModel`、`ExtensionRegistrar` は `@MainActor`。
+- NotificationCenter オブザーバーは `nonisolated(unsafe)` で保持する。
+- 通知コールバックから `@MainActor` メソッドを呼ぶ際は `MainActor.assumeIsolated` を使う。
 
 ## Homebrew cask の同名衝突
 
