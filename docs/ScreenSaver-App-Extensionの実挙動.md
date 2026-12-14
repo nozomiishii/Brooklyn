@@ -14,37 +14,30 @@ aliases:
 `BrooklynExtension.appex` は macOS の `WallpaperAgent` から独立した sandboxed プロセスとして起動されます。フレームワークの契約どおりに動かない実挙動（macOS 26 実測）に対する前提と防御をまとめています。
 
 ```text
-選択・起動      System Settings / WallpaperAgent
-                     │  pluginkit の登録情報でモジュールを解決
-                     ▼
-プロセス        BrooklynExtension.appex (sandboxed)
-                     │  Info.plist の ScreenSaverViewControllerClass
-                     ▼
-表示            BrooklynViewController → BrooklynView → LoopPlayer
+System Settings / WallpaperAgent
+  │  pluginkit の登録情報でモジュールを解決
+  ▼
+BrooklynExtension.appex (sandboxed)
+  │  Info.plist の ScreenSaverViewControllerClass
+  ▼
+BrooklynViewController → BrooklynView → LoopPlayer
 ```
 
 ## `pluginkit` への登録
 
-一覧への表示と起動は `pluginkit` の登録に依存します。legacy の `ScreenSaverEngine` は appex を起動しません。
+一覧への表示と起動は `pluginkit` の登録と `use` への有効化に依存します。legacy の `ScreenSaverEngine` は appex を起動しません。
 
-```text
-ホストアプリ起動   ExtensionRegistrar.registerAndRefresh()
-                     ├── 既存の登録が別パスを指していたら pluginkit -r で外す
-                     ├── pluginkit -a <appex パス>
-                     ├── pluginkit -e use -i dev.nozomiishii.brooklyn.extension
-                     ├── 旧登録を外したときだけ killall WallpaperAgent（パスキャッシュを破棄）
-                     └── refresh()
-                           → 未登録なら 1 秒待って再確認（pkd が非同期に公開するため）
-```
-
-- `mise run install` も同じ登録をコマンドで行います。
+- ホストアプリ起動時の `ExtensionRegistrar` は、別パスの旧登録を外してから新パスを登録・有効化します。
+  - 旧登録を外したときだけ `killall WallpaperAgent` で解決済みパスのキャッシュを捨てます。
+  - `pkd` が登録を非同期に公開することがあるため、未登録なら 1 秒待って再確認します。
+- ローカル開発用の `mise run install` は毎回登録し直して `WallpaperAgent` を再起動します。
 
 ## `WallpaperAgent` のキャッシュ
 
 `WallpaperAgent` は解決済みモジュールパスと選択画面のサムネイルタイルをキャッシュします。
 
 - 開発中に appex のパスやサムネイルが変わったときは、`mise run reset` で設定と表示キャッシュを消します。
-  - 選択画面のタイルは appex から毎回読まれず、`$(getconf DARWIN_USER_CACHE_DIR)` 配下の `com.apple.wallpaper.extension.legacy/com.apple.wallpaper.legacy.thumbnails/` と `com.apple.wallpaper.agent/com.apple.wallpaper.view-model-cache/extension-com.apple.wallpaper.extension.legacy-screenSaver` に残り続けます。
+  - 選択画面のタイルは `$(getconf DARWIN_USER_CACHE_DIR)` 配下の `com.apple.wallpaper.extension.legacy/com.apple.wallpaper.legacy.thumbnails/` と `com.apple.wallpaper.agent/com.apple.wallpaper.view-model-cache/extension-com.apple.wallpaper.extension.legacy-screenSaver` に残り続け、appex の入れ替えでは無効化されません。
 - Homebrew Cask の更新は同じパスへの入れ替えになるため、古い解決キャッシュのまま起動して黒画面になることがあります。
   - `nozomiishii/homebrew-tap` の cask は `postflight_steps` で `WallpaperAgent` を再起動して防いでいます。
 
@@ -72,15 +65,14 @@ aliases:
 | `isPreview` は渡ってこない | 再生コードは `isPreview` で分岐せず、view controller は常に `false` を渡す |
 | 表示されないインスタンスが生成されることがある | player を初回 `startAnimation` で遅延構築し、表示されないインスタンスで 75 本の `AVPlayerItem` を読み込むのを防ぐ |
 | サイズ 0 のインスタンスが生成されることがある | `BrooklynView` が player 構築をスキップする |
-| `AVQueuePlayer` はキューを使い切ると停止する | `LoopPlayer` が `AVPlayerItemDidPlayToEndTimeNotification` を監視し、終了アイテムを末尾へ再追加する（1 アイテムでも自動複製する） |
-| 終了通知は `object: nil` でしか購読できない | 自分が所有するアイテムかを `ownedItems` で判定する。プロセス内に複数ディスプレイの player が同居するため、判定がないと互いのキューが膨らみ続ける |
+| 終了通知は `object: nil` でしか購読できない | `LoopPlayer` が所有するアイテムかを `ownedItems` で判定してループ再追加する。プロセス内に複数ディスプレイの player が同居するため、判定がないと互いのキューが膨らみ続ける |
 
 ## 設定シートの制約
 
 システム設定の Options… で開く設定シートは ViewBridge のリモートシートとして動くため、通常の macOS ウィンドウと挙動が異なります。
 
-- SwiftUI の `ConfigureSheet` は `NSHostingController` + `addChild` で `BrooklynConfigurationViewController` へ載せます。
-  - `NSHostingView` 単体では ViewBridge のリモートシートで描画されません。
+- SwiftUI の `ConfigureSheet` は `NSHostingController` を `addChild` し、その view を素の container `NSView` の中へ制約で貼って載せます。
+  - `NSHostingView` 単体や、`hosting.view` を直接 `self.view` に代入する形では ViewBridge のリモートシートが空白になります。
 - シートを閉じる唯一の方法は private API の `configureSheetDidEnd` を呼ぶことです。
   - リモートシートでは `NSApp.keyWindow`・`sheetParent`・`presentingViewController` がすべて `nil` になり、Escape キーでも閉じません。
 - 設定の保存先は `ScreenSaverDefaults` です。
