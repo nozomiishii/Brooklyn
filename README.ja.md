@@ -110,8 +110,7 @@ Xcode で `Canvas` scheme を選び、Run するとウィンドウ内で再生�
 
 - 実機への配置・キャッシュのリセットは [動作確認](AGENTS.md#動作確認)に従います。
 - Swift・Xcode・macOS の更新は [保守方針](docs/保守方針.md)に従います。
-- 配布は [リリースフロー](docs/リリースフロー.md)に従います。
-- アーキテクチャや設計判断の一覧は [docs/README.md](docs/README.md) にまとめています。
+- 設計判断や配布運用などの一覧は [docs/README.md](docs/README.md) にまとめています。
 
 ## 謝辞
 

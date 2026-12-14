@@ -110,8 +110,7 @@ Run `mise tasks` to list the development tasks.
 
 - Follow [local testing](AGENTS.md#動作確認) to install locally or reset cached state.
 - Follow the [maintenance policy](docs/保守方針.md) when updating Swift, Xcode, or macOS.
-- Follow the [release workflow](docs/リリースフロー.md) for distribution.
-- Architecture notes and design decisions are collected in [docs/README.md](docs/README.md) (Japanese).
+- Architecture notes, design decisions, and distribution docs are collected in [docs/README.md](docs/README.md) (Japanese).
 
 ## Acknowledgments
 
