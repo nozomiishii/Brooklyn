@@ -112,7 +112,7 @@ jobs:
           APP_PRIVATE_KEY: op://nozomiishii-ci/github/APP_PRIVATE_KEY
           # Apple の鍵は専用 vault。apple-developer vault を読めるのは Brooklyn の
           # service account だけにし、他リポジトリの CI 侵害から署名鍵を隔離する
-          # (詳細: docs/release.md)
+          # (詳細: docs/CIでのApple署名.md)
           APPLE_CERTIFICATE_P12: op://apple-developer/developer-id/certificate-p12
           APPLE_P12_PASSWORD: op://apple-developer/developer-id/p12-password
           ASC_KEY_ID: op://apple-developer/app-store-connect/key-id
@@ -145,7 +145,7 @@ jobs:
       - name: Run tests
         run: mise run test
 
-      # .p12 を一時キーチェーンに取り込む (詳細: docs/release.md)
+      # .p12 を一時キーチェーンに取り込む (詳細: docs/CIでのApple署名.md)
       # Apple 公式の CI 署名ツールが出たら置き換える:
       # https://github.com/nozomiishii/Brooklyn/issues/140
       - name: Import Developer ID certificate
@@ -178,7 +178,7 @@ jobs:
 
           rm "$CERT_PATH"
 
-      # Developer ID 署名。フラグは公証の必須要件 (詳細: docs/release.md)
+      # Developer ID 署名。フラグは公証の必須要件 (詳細: docs/CIでのApple署名.md)
       - name: Sign app bundle
         run: |
           # identity はキーチェーンに 1 つだけなので自動検出

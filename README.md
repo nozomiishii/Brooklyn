@@ -109,8 +109,9 @@ In Xcode, select the `Canvas` scheme and Run to play the screen saver in a windo
 Run `mise tasks` to list the development tasks.
 
 - Follow [local testing](AGENTS.md#動作確認) to install locally or reset cached state.
-- Follow the [maintenance policy](docs/maintenance.md) when updating Swift, Xcode, or macOS.
-- Follow the [release workflow](docs/release.md) for distribution.
+- Follow the [maintenance policy](docs/保守方針.md) when updating Swift, Xcode, or macOS.
+- Follow the [release workflow](docs/リリースフロー.md) for distribution.
+- Architecture notes and design decisions are collected in [docs/README.md](docs/README.md) (Japanese).
 
 ## Acknowledgments
 
