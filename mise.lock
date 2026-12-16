@@ -28,12 +28,12 @@ url = "https://github.com/realm/SwiftLint/releases/download/0.65.1/portable_swif
 url_api = "https://api.github.com/repos/realm/SwiftLint/releases/assets/524187565"
 
 [[tools.xcodegen]]
-version = "2.49.0"
+version = "2.49.1"
 backend = "aqua:yonaskolb/XcodeGen"
-specifiers = ["2.49.0"]
+specifiers = ["2.49.1"]
 
 [tools.xcodegen."platforms.macos-arm64"]
-checksum = "sha256:ae5598b33a19ad1e23e775d6648f97375c3529c970905f489358a21055b65e53"
+checksum = "sha256:85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b"
 checksum_source = "mise-versions"
-url = "https://github.com/yonaskolb/XcodeGen/releases/download/2.49.0/xcodegen.zip"
-url_api = "https://api.github.com/repos/yonaskolb/XcodeGen/releases/assets/793459189"
+url = "https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip"
+url_api = "https://api.github.com/repos/yonaskolb/XcodeGen/releases/assets/862487951"
