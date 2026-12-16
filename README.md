@@ -40,9 +40,9 @@ brew install nozomiishii/tap/brooklyn
 
 ### Register the screen saver
 
-Whichever way you installed, launch the Brooklyn app once — it registers the screen saver extension.
+Whichever way you installed, launch the Brooklyn app once to register the screen saver extension.
 
-```
+```text
 System Settings > Wallpaper > Screen Saver > Brooklyn
 ```
 
@@ -68,7 +68,7 @@ prune targets every mise-managed cask no longer declared in your config, not jus
 
 ### Screen saver
 
-```
+```text
 System Settings > Wallpaper > Screen Saver > Brooklyn > Options…
 ```
 
@@ -77,7 +77,7 @@ System Settings > Wallpaper > Screen Saver > Brooklyn > Options…
 
 ### App icon
 
-```
+```text
 Brooklyn.app > App Icon
 ```
 
