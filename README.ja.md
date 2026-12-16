@@ -42,7 +42,7 @@ brew install nozomiishii/tap/brooklyn
 
 どちらの方法で入れた場合も、Brooklyn アプリを一度起動するとスクリーンセーバー extension が登録されます。
 
-```
+```text
 システム設定 > 壁紙 > スクリーンセーバ > Brooklyn
 ```
 
@@ -68,7 +68,7 @@ prune は Brooklyn だけでなく、設定から外れた mise 管理の cask �
 
 ### スクリーンセーバー
 
-```
+```text
 システム設定 > 壁紙 > スクリーンセーバ > Brooklyn > Options…
 ```
 
@@ -77,7 +77,7 @@ prune は Brooklyn だけでなく、設定から外れた mise 管理の cask �
 
 ### アプリアイコン
 
-```
+```text
 Brooklyn.app > App Icon
 ```
 

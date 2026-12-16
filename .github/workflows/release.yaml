@@ -20,79 +20,50 @@ permissions: {}
 jobs:
   # release PR がマージされていれば draft release + tag を作成
   create-draft-release:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: write  # required by release-please to create draft releases and tags
-      issues: write  # kept to match release-please's documented permission set (avoids divergence-debugging later)
-      pull-requests: write  # required by release-please to create/update release PRs
+    permissions: {}
+    uses: nozomiishii/workflows/.github/workflows/release-please.yaml@bf19a8e4ee241b830e947544bddc2206fe8f7d88 # v4.7.0
+    with:
+      skip-github-pull-request: true
+    secrets:
+      OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
 
+  # upload-assets が途中失敗した後の再実行や後続 push でも未公開 draft を検出して再開し、
+  # draft が残ったまま release-pr が走って過去コミットを再集計するのを防ぐ
+  detect-draft-release:
+    needs: create-draft-release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
     outputs:
       release_created: ${{ steps.detect.outputs.release_created }}
       tag_name: ${{ steps.detect.outputs.tag_name }}
-
     steps:
-      - name: Load secrets from 1Password
-        id: secrets
-        uses: 1password/load-secrets-action@55bb48c218ea7595f76ba4566718d9d09d9ab9c8 # v5.0.2
-        with:
-          # renovate: datasource=docker depName=1password/op versioning=semver
-          version: "2.43.0"
-        env:
-          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
-          APP_ID: op://nozomiishii-ci/github/APP_ID
-          APP_PRIVATE_KEY: op://nozomiishii-ci/github/APP_PRIVATE_KEY
-
-      - name: Generate GitHub App token
-        id: app-token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        with:
-          client-id: ${{ steps.secrets.outputs.APP_ID }}
-          private-key: ${{ steps.secrets.outputs.APP_PRIVATE_KEY }}
-          permission-contents: write
-          permission-issues: write  # kept to match release-please's documented permission set (avoids divergence-debugging later)
-          permission-pull-requests: write
-          # GitHub requires workflows:write to create a release/tag on a commit that is
-          # not the current branch head. release-please tags the (already-merged, now
-          # non-head) release commit, so without this the create-release call returns
-          # 403 "Resource not accessible by integration".
-          permission-workflows: write
-
-      - name: Checkout code
+      - name: Checkout manifest
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
+          sparse-checkout: .github/.release-please-manifest.json
+          sparse-checkout-cone-mode: false
           persist-credentials: false
 
-      - name: Run release-please github-release
-        env:
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
-          REPO_URL: ${{ github.repository }}
-        run: |
-          npx --yes release-please@17.12.0 github-release \
-            --repo-url="${REPO_URL}" \
-            --config-file=.github/.release-please-config.json \
-            --manifest-file=.github/.release-please-manifest.json \
-            --token="${GITHUB_TOKEN}"
-
-      - name: Detect created release
+      - name: Detect unpublished draft release
         id: detect
-        run: |
-          VERSION=$(jq -r '."."' .github/.release-please-manifest.json)
-          TAG_NAME="v${VERSION}"
-          if gh release view "${TAG_NAME}" --json isDraft --jq '.isDraft' 2>/dev/null | grep -q 'true'; then
-            echo "release_created=true" >> "$GITHUB_OUTPUT"
-            echo "tag_name=${TAG_NAME}" >> "$GITHUB_OUTPUT"
-          else
-            echo "release_created=false" >> "$GITHUB_OUTPUT"
-          fi
         env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(jq -r '."."' .github/.release-please-manifest.json)
+          tag_name="v${version}"
+          if [[ "$(gh release view "${tag_name}" --json isDraft --jq '.isDraft' 2>/dev/null || true)" == "true" ]]; then
+            printf 'release_created=true\ntag_name=%s\n' "${tag_name}" >> "${GITHUB_OUTPUT}"
+          else
+            printf 'release_created=false\n' >> "${GITHUB_OUTPUT}"
+          fi
 
   # ビルド + アセット upload + draft release を publish
   upload-assets:
-    needs: create-draft-release
-    if: needs.create-draft-release.outputs.release_created == 'true'
+    needs: detect-draft-release
+    if: needs.detect-draft-release.outputs.release_created == 'true'
     runs-on: xcode-27
     timeout-minutes: 30
     env:
@@ -130,7 +101,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ needs.create-draft-release.outputs.tag_name }}
+          ref: ${{ needs.detect-draft-release.outputs.tag_name }}
           persist-credentials: false
 
       - name: Set up mise
@@ -207,7 +178,7 @@ jobs:
           codesign --verify --deep --strict --verbose=2 "$APP"
           codesign --display --verbose=2 "$APP"
           # sandbox entitlement が署名から落ちていたら fail させる
-          codesign --display --entitlements - "$APPEX" | tee /dev/stderr | grep -q app-sandbox
+          codesign --display --entitlements - "$APPEX" | tee /dev/stderr | grep app-sandbox >/dev/null
 
       # Apple にスキャンさせ、公証チケットを app に staple する
       - name: Notarize and staple
@@ -260,15 +231,15 @@ jobs:
       - name: Upload to GitHub Release
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          TAG_NAME: ${{ needs.create-draft-release.outputs.tag_name }}
+          TAG_NAME: ${{ needs.detect-draft-release.outputs.tag_name }}
         run: |
-          gh release upload "${TAG_NAME}" \
+          gh release upload "${TAG_NAME}" --clobber \
             build/Build/Products/Release/Brooklyn.app.zip
 
       - name: Publish Release
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          TAG_NAME: ${{ needs.create-draft-release.outputs.tag_name }}
+          TAG_NAME: ${{ needs.detect-draft-release.outputs.tag_name }}
         run: |
           gh release edit "${TAG_NAME}" \
             --draft=false
@@ -282,55 +253,18 @@ jobs:
 
   # publish 後に次の release PR を作成/更新
   release-pr:
-    needs: [create-draft-release, upload-assets]
-    if: ${{ always() && !cancelled() && needs.upload-assets.result != 'failure' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: write  # required by release-please to create the release PR branch
-      pull-requests: write  # required by release-please to create/update release PRs
-
-    steps:
-      - name: Load secrets from 1Password
-        id: secrets
-        uses: 1password/load-secrets-action@55bb48c218ea7595f76ba4566718d9d09d9ab9c8 # v5.0.2
-        with:
-          # renovate: datasource=docker depName=1password/op versioning=semver
-          version: "2.43.0"
-        env:
-          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
-          APP_ID: op://nozomiishii-ci/github/APP_ID
-          APP_PRIVATE_KEY: op://nozomiishii-ci/github/APP_PRIVATE_KEY
-
-      - name: Generate GitHub App token
-        id: app-token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        with:
-          client-id: ${{ steps.secrets.outputs.APP_ID }}
-          private-key: ${{ steps.secrets.outputs.APP_PRIVATE_KEY }}
-          permission-contents: write
-          permission-pull-requests: write
-
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: Run release-please release-pr
-        env:
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
-          REPO_URL: ${{ github.repository }}
-        run: |
-          npx --yes release-please@17.12.0 release-pr \
-            --repo-url="${REPO_URL}" \
-            --config-file=.github/.release-please-config.json \
-            --manifest-file=.github/.release-please-manifest.json \
-            --token="${GITHUB_TOKEN}"
+    needs: [detect-draft-release, upload-assets]
+    if: ${{ always() && !cancelled() && needs.detect-draft-release.result == 'success' && (needs.upload-assets.result == 'success' || needs.upload-assets.result == 'skipped') }}
+    permissions: {}
+    uses: nozomiishii/workflows/.github/workflows/release-please.yaml@bf19a8e4ee241b830e947544bddc2206fe8f7d88 # v4.7.0
+    with:
+      skip-github-release: true
+    secrets:
+      OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
 
   homebrew-update:
-    needs: [create-draft-release, upload-assets]
-    if: needs.create-draft-release.outputs.release_created == 'true'
+    needs: [detect-draft-release, upload-assets]
+    if: needs.detect-draft-release.outputs.release_created == 'true'
     runs-on: macos-26
     timeout-minutes: 10
     concurrency:
@@ -365,7 +299,7 @@ jobs:
       - name: Bump cask file (write only)
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ steps.app-token.outputs.token }}
-          TAG_NAME: ${{ needs.create-draft-release.outputs.tag_name }}
+          TAG_NAME: ${{ needs.detect-draft-release.outputs.tag_name }}
         run: |
           set -x
           VERSION="${TAG_NAME#v}"
@@ -390,7 +324,7 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           HOMEBREW_GITHUB_API_TOKEN: ${{ steps.app-token.outputs.token }}
-          TAG_NAME: ${{ needs.create-draft-release.outputs.tag_name }}
+          TAG_NAME: ${{ needs.detect-draft-release.outputs.tag_name }}
           HEAD_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           set -x
