@@ -23,3 +23,5 @@ build/
 # Logs
 *.log
 *.log.*
+
+.worktrees/
