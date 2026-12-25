@@ -7,6 +7,12 @@ xcodegen = "2.49.1"
 swift_sources = "Shared BrooklynApp BrooklynExtension BrooklynTests Canvas"
 extension_id = "dev.nozomiishii.brooklyn.extension"
 
+[tasks.setup]
+description = "ツールをインストールする"
+run = '''
+mise install --locked
+'''
+
 [tasks.generate]
 description = "Xcodeプロジェクトを生成する"
 run = "xcodegen generate --spec project.yaml"

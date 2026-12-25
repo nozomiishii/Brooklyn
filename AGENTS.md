@@ -2,6 +2,12 @@
 
 macOS スクリーンセーバー（Brooklyn）のリポジトリ。
 
+## セットアップ
+
+```sh
+mise run setup
+```
+
 ## ドキュメントの入口
 
 設計判断・macOS 固有の注意点・保守・配布運用の一覧は [docs/README.md](docs/README.md) にある。
