@@ -99,7 +99,7 @@ Your choice stays after you quit the app. The Dock icon of the running app only 
 - From the repository root, prepare the development tools and Xcode project.
 
 ```sh
-mise install --locked
+mise run setup
 mise run generate
 open Brooklyn.xcodeproj
 ```
@@ -108,8 +108,8 @@ In Xcode, select the `Canvas` scheme and Run to play the screen saver in a windo
 
 Run `mise tasks` to list the development tasks.
 
-- Follow [local testing](AGENTS.md#動作確認) to install locally or reset cached state.
-- Follow the [maintenance policy](docs/保守方針.md) when updating Swift, Xcode, or macOS.
+- Follow [local testing](AGENTS.md#動作確認) (Japanese) to install locally or reset cached state.
+- Follow the [maintenance policy](docs/保守方針.md) (Japanese) when updating Swift, Xcode, or macOS.
 - Architecture notes, design decisions, and distribution docs are collected in [docs/README.md](docs/README.md) (Japanese).
 
 ## Acknowledgments

@@ -10,11 +10,7 @@ mise run setup
 
 ## ドキュメントの入口
 
-設計判断・macOS 固有の注意点・保守・配布運用の一覧は [docs/README.md](docs/README.md) にある。
-
-- コードを変更する前に [アーキテクチャ](docs/アーキテクチャ.md) と [ScreenSaver App Extension の注意点](docs/ScreenSaver-App-Extensionの注意点.md) を確認する。
-- OS や開発環境の更新時は [保守方針](docs/保守方針.md) に従う。
-- 配布や署名を触るときは [CI での Apple 署名](docs/CIでのApple署名.md) と [Homebrew Cask の自動更新](docs/Homebrew-Caskの自動更新.md) を確認する。
+設計判断・macOS 固有の注意点・保守・配布運用の一覧は [docs/README.md](docs/README.md) にある。作業内容に該当するドキュメントを先に確認する。
 
 ## 動作確認
 

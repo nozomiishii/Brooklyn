@@ -19,7 +19,7 @@ aliases:
 
 署名鍵を第三者の Action に渡さず、処理の中身を workflow 内のスクリプトだけで確認できるようにするためです。
 
-- 手順は [GitHub 公式の Xcode 署名ガイド](https://docs.github.com/ja/actions/how-tos/deploy/deploy-to-third-party-platforms/sign-xcode-applications) に沿いつつ、次の 2 点を変えています。
+- 手順は [GitHub 公式の Xcode 署名ガイド](https://docs.github.com/ja/actions/how-tos/deploy/deploy-to-third-party-platforms/sign-xcode-applications) に沿いつつ、次の点を変えています。
   - 一時キーチェーンのパスワードは secret にせず、実行ごとに `openssl rand` で生成しています。
   - Developer ID 直接配布では不要な provisioning profile の工程を省いています。
 
@@ -41,7 +41,7 @@ Apple の署名鍵は共有の `nozomiishii-ci` vault ではなく専用 vault `
 
 - Developer ID Application 証明書の有効期限は 5 年です。
   - 期限が切れたら Xcode > Settings > Accounts > Manage Certificates で作り直し、Keychain Access から `.p12` を書き出して `developer-id` の `certificate-p12` と `p12-password` を更新します。
-  - 公証済みの既存配布物は証明書の期限切れ後も有効なままです（公証チケットがバンドルに貼られているため）。
+  - 公証チケットがバンドルに貼られているため、公証済みの既存配布物は証明書の期限切れ後も有効なままです。
 - App Store Connect API キーを無効化した場合は、`app-store-connect` の `key-id` と `private-key` を差し替えます。
 
 ## 見直しのタイミング

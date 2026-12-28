@@ -16,7 +16,7 @@ aliases:
 
 ## runner の選定
 
-- `homebrew-update` には `brew` が最初から入っている `macos-26` を使っています。
+- `homebrew-update` には `brew` が最初から入っている GitHub-hosted の macOS runner を使っています。
 - Linux runner と `Homebrew/actions/setup-homebrew` の組み合わせは見送っています。
   - `Homebrew/actions` は monorepo で個別 tag が無く、コミットハッシュで固定しても zizmor の `stale-action-refs` 警告が消えないためです。
 
