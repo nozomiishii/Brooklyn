@@ -19,17 +19,17 @@ macOS の ScreenSaver App Extension には、仕様どおりに動かないク�
 
 - アプリを同じパスへ上書き更新しただけではキャッシュが消えず、古い参照のまま起動して黒画面になることがあります。
   - Homebrew Cask の更新時は `nozomiishii/homebrew-tap` 側の `postflight_steps` で `WallpaperAgent` を再起動して防いでいます。
-- 開発中にパスやサムネイルが変わったときは、`mise run reset` でキャッシュを消します（削除対象パスは [mise.toml](../mise.toml) を参照）。
+- 開発中にパスやサムネイルが変わったときは、`mise run reset` でキャッシュを消します。削除対象パスは [mise.toml](../mise.toml) を参照してください。
 
 ## `pluginkit` での登録
 
-一覧への表示には `pluginkit` での登録と `use` への有効化が必要です（旧来の `ScreenSaverEngine` は App Extension を起動しません）。
+一覧への表示には `pluginkit` での登録と `use` への有効化が必要です。旧来の `ScreenSaverEngine` は App Extension を起動しません。
 
 - 登録直後は `pkd` への反映が少し遅れることがあるため、`ExtensionRegistrar` は未登録なら 1 秒待って再確認しています。
 
 ## ビューのライフサイクル
 
-macOS から `ScreenSaverView` の `startAnimation` / `stopAnimation` が確実に呼ばれないため、`BrooklynViewController` の `viewDidAppear` / `viewWillDisappear` で再生を制御しています（`com.apple.screensaver.willstop` 通知も念のため購読）。
+macOS から `ScreenSaverView` の `startAnimation` / `stopAnimation` が確実に呼ばれないため、`BrooklynViewController` の `viewDidAppear` / `viewWillDisappear` で再生を制御しています。念のため `com.apple.screensaver.willstop` 通知も購読しています。
 
 - ビューが再利用されるため、停止時は `tearDown` せず `pause` だけを行い、停止のたびに player を作り直さないようにしています。
 - 画面に表示されないインスタンスやサイズ 0 のインスタンスが作られることがあります。
@@ -43,7 +43,7 @@ macOS から `ScreenSaverView` の `startAnimation` / `stopAnimation` が確実�
 
 - `LoopPlayer` は自分の管理するアイテム（`ownedItems`）だけを再追加し、別画面の通知でキューが膨らむのを防いでいます。
 
-## 設定シート（ViewBridge）の制約
+## 設定シート（ViewBridge）
 
 システム設定の Options から開く設定シートは別プロセスのリモートシートとして動くため、通常のウィンドウと挙動が異なります。
 

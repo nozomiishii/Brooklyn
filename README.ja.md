@@ -99,7 +99,7 @@ Brooklyn.app > App Icon
 - リポジトリのルートで、開発用ツールと Xcode プロジェクトを準備します。
 
 ```sh
-mise install --locked
+mise run setup
 mise run generate
 open Brooklyn.xcodeproj
 ```
