@@ -1,0 +1,25 @@
+# https://pnpm.io/settings
+#
+# ```bash
+# pnpm config list
+# ```
+
+# 依存パッケージのライフサイクルスクリプトの許可リスト
+allowBuilds:
+  # @nozomiishii/config の Storybook 依存から入るだけでこのリポジトリでは使わないため不要
+  esbuild: false
+
+# 自前パッケージは待たず即取り込みたいので除外する。
+minimumReleaseAgeExclude:
+  - "@nozomiishii/*"
+
+# pin バージョンでインストールする
+savePrefix: ""
+
+# ログ出力形式をカスタマイズ
+reporter: append-only
+
+# ロックファイルから消えたパッケージの許可設定を自動で削除する
+permissions:
+  unused: prune
+  rules: {}
