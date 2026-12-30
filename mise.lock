@@ -2,6 +2,53 @@
 
 lockfile_version = 3
 
+[[tools.lefthook]]
+version = "2.3.3"
+backend = "aqua:evilmartians/lefthook"
+specifiers = ["2.3.3"]
+
+[tools.lefthook."platforms.linux-x64"]
+checksum = "sha256:bea48e8c288466c8cd8a4dfbda120ccbab011c69d1b567f799f9f439f1df62f8"
+url = "https://github.com/evilmartians/lefthook/releases/download/v2.3.3/lefthook_2.3.3_Linux_x86_64.gz"
+url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/878351916"
+provenance = "github-attestations"
+
+[tools.lefthook."platforms.macos-arm64"]
+checksum = "sha256:7263bd64b50c92107b132bce734b365318ac87cdfa6d020b471795fd99c0bbfd"
+url = "https://github.com/evilmartians/lefthook/releases/download/v2.3.3/lefthook_2.3.3_MacOS_arm64.gz"
+url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/878351725"
+provenance = "github-attestations"
+
+[[tools.node]]
+version = "26.15.1"
+backend = "core:node"
+specifiers = ["26.15.1"]
+
+[tools.node."platforms.linux-x64"]
+checksum = "sha256:1866b4e5a0116e006cdffd40c32980429760613406df18fa5e8900efd0a662cd"
+url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-linux-x64.tar.gz"
+
+[tools.node."platforms.macos-arm64"]
+checksum = "sha256:61736b6519adcc3142aba5a7cffe0763cd750f96b58a27ea4c95f109d9fe6515"
+url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-darwin-arm64.tar.gz"
+
+[[tools.pnpm]]
+version = "12.31.0"
+backend = "aqua:pnpm/pnpm"
+specifiers = ["12.31.0"]
+
+[tools.pnpm."platforms.linux-x64"]
+checksum = "sha256:d944b01e5fd762fef32b70e8ffcfbf52ff59d3c4d68f3c0b0122a4d24ca07c6a"
+url = "https://github.com/pnpm/pnpm/releases/download/v12.31.0/pnpm-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/937693412"
+provenance = "github-attestations"
+
+[tools.pnpm."platforms.macos-arm64"]
+checksum = "sha256:c8163d4856716a7bd40c0048901d6203e139da62bc113339182fdfdeed9270f9"
+url = "https://github.com/pnpm/pnpm/releases/download/v12.31.0/pnpm-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/937693178"
+provenance = "github-attestations"
+
 [[tools.swiftformat]]
 version = "0.64.8"
 backend = "github:nicklockwood/SwiftFormat"
@@ -9,6 +56,12 @@ specifiers = ["0.64.8"]
 
 [tools.swiftformat.options]
 no_app = "true"
+
+[tools.swiftformat."platforms.linux-x64"]
+checksum = "sha256:948ceac1e546861725c884027d67af936ceeea0e28ef52d269893e625559ce32"
+checksum_source = "mise-versions"
+url = "https://github.com/nicklockwood/SwiftFormat/releases/download/0.64.8/swiftformat_linux.zip"
+url_api = "https://api.github.com/repos/nicklockwood/SwiftFormat/releases/assets/842326350"
 
 [tools.swiftformat."platforms.macos-arm64"]
 checksum = "sha256:0e72c4bbd35c795723fcb1d9baf672eecac1a9569fed1bd8afc2f79f0c0ce67b"
@@ -20,6 +73,12 @@ url_api = "https://api.github.com/repos/nicklockwood/SwiftFormat/releases/assets
 version = "0.65.1"
 backend = "aqua:realm/SwiftLint"
 specifiers = ["0.65.1"]
+
+[tools.swiftlint."platforms.linux-x64"]
+checksum = "sha256:caeed6f4a679c35539ffaf124f6c4ab4a8416917f7d8796279dc52b74026059d"
+checksum_source = "mise-versions"
+url = "https://github.com/realm/SwiftLint/releases/download/0.65.1/swiftlint_linux_amd64.zip"
+url_api = "https://api.github.com/repos/realm/SwiftLint/releases/assets/524187586"
 
 [tools.swiftlint."platforms.macos-arm64"]
 checksum = "sha256:c1e429b0599cf1b516f369a2d9ec04eaf0e436f3c12b637df8851fa52ff694d0"

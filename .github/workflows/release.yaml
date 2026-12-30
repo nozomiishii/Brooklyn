@@ -69,7 +69,7 @@ jobs:
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     permissions:
-      contents: write  # required by gh release upload/edit to publish release assets
+      contents: write # required by gh release upload/edit to publish release assets
     steps:
       - name: Load secrets from 1Password
         id: secrets

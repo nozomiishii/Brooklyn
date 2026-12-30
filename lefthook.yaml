@@ -1,0 +1,8 @@
+extends:
+  - node_modules/@nozomiishii/config/dist/lefthook/recommended.yaml
+
+pre-commit:
+  jobs:
+    - name: oxfmt
+      run: pnpm oxfmt --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true

@@ -2,15 +2,23 @@
 swiftlint = "0.65.1"
 swiftformat = "0.64.8"
 xcodegen = "2.49.1"
+node = "26.15.1"
+pnpm = "12.31.0"
+lefthook = "2.3.3"
+
+[settings]
+lockfile = true
 
 [vars]
 swift_sources = "Shared BrooklynApp BrooklynExtension BrooklynTests Canvas"
 extension_id = "dev.nozomiishii.brooklyn.extension"
 
 [tasks.setup]
-description = "ツールをインストールする"
+description = "ツール・依存関係・Git フックをインストールする"
 run = '''
 mise install
+pnpm install
+lefthook install
 '''
 
 [tasks.generate]
