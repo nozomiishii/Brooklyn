@@ -2,6 +2,40 @@
 
 lockfile_version = 3
 
+[[tools.gh]]
+version = "2.108.0"
+backend = "aqua:cli/cli"
+specifiers = ["2.108.0"]
+
+[tools.gh."platforms.linux-x64"]
+checksum = "sha256:09e70fd99387e52be0194131aafbac111d3404970ccc0a936f77654bba5f691e"
+url = "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/892606262"
+provenance = "github-attestations"
+
+[tools.gh."platforms.macos-arm64"]
+checksum = "sha256:1d64e18a3b08c9c22109179b4c7e71efee59851afdcf36a67f0dbedbb77dc509"
+url = "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_macOS_arm64.zip"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/892606479"
+provenance = "github-attestations"
+
+[[tools."github:kjanat/actionlint"]]
+version = "1.17.1"
+backend = "github:kjanat/actionlint"
+specifiers = ["1.17.1"]
+
+[tools."github:kjanat/actionlint"."platforms.linux-x64"]
+checksum = "sha256:6bfe0f49f0e108b9b23732baf7de63bfa4d89174fa40f9cb98feb9676df3318f"
+url = "https://github.com/kjanat/actionlint/releases/download/v1.17.1/actionlint_1.17.1_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/kjanat/actionlint/releases/assets/727138046"
+provenance = "github-attestations"
+
+[tools."github:kjanat/actionlint"."platforms.macos-arm64"]
+checksum = "sha256:c19eed4942963cf37dd058dd5ad3871ad2c655062234de539cabc8405ad27342"
+url = "https://github.com/kjanat/actionlint/releases/download/v1.17.1/actionlint_1.17.1_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/kjanat/actionlint/releases/assets/727137994"
+provenance = "github-attestations"
+
 [[tools.lefthook]]
 version = "2.3.3"
 backend = "aqua:evilmartians/lefthook"
@@ -48,6 +82,23 @@ checksum = "sha256:c8163d4856716a7bd40c0048901d6203e139da62bc113339182fdfdeed927
 url = "https://github.com/pnpm/pnpm/releases/download/v12.31.0/pnpm-darwin-arm64.tar.gz"
 url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/937693178"
 provenance = "github-attestations"
+
+[[tools.shellcheck]]
+version = "0.12.0"
+backend = "aqua:koalaman/shellcheck"
+specifiers = ["0.12.0"]
+
+[tools.shellcheck."platforms.linux-x64"]
+checksum = "sha256:28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754"
+checksum_source = "mise-versions"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569156"
+
+[tools.shellcheck."platforms.macos-arm64"]
+checksum = "sha256:4ea9ce683eb2a3350fb87940161b0c2c15e5d98dff3f410860401c9c9664c11a"
+checksum_source = "mise-versions"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.darwin.aarch64.tar.xz"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569010"
 
 [[tools.swiftformat]]
 version = "0.64.8"
@@ -96,3 +147,20 @@ checksum = "sha256:85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f
 checksum_source = "mise-versions"
 url = "https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip"
 url_api = "https://api.github.com/repos/yonaskolb/XcodeGen/releases/assets/862487951"
+
+[[tools.zizmor]]
+version = "1.34.0"
+backend = "aqua:zizmorcore/zizmor"
+specifiers = ["1.34.0"]
+
+[tools.zizmor."platforms.linux-x64"]
+checksum = "sha256:00033f081cb32597a3b65c1eb127d463fa2ea3a568ff3f0c0a0b7eeb4c0fed50"
+url = "https://github.com/zizmorcore/zizmor/releases/download/v1.34.0/zizmor-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/zizmorcore/zizmor/releases/assets/966938639"
+provenance = "github-attestations"
+
+[tools.zizmor."platforms.macos-arm64"]
+checksum = "sha256:11900d0d5422481b8991367e94ae4951f351060948e3ba8cd5d7436c6bc8ae0d"
+url = "https://github.com/zizmorcore/zizmor/releases/download/v1.34.0/zizmor-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/zizmorcore/zizmor/releases/assets/966938646"
+provenance = "github-attestations"
