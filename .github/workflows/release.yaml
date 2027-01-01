@@ -21,7 +21,7 @@ jobs:
   # release PR がマージされていれば draft release + tag を作成
   create-draft-release:
     permissions: {}
-    uses: nozomiishii/config/.github/workflows/release-please.yaml@b1a8fd07cbda6793bd33a389dc1fe55ea2af0706 # v1.6.0
+    uses: nozomiishii/config/.github/workflows/_release-please.yaml@9360725a2c902a80f857fa7d2168ebdf279a1da9 # v1.7.0
     with:
       skip-github-pull-request: true
     secrets:
@@ -256,7 +256,7 @@ jobs:
     needs: [detect-draft-release, upload-assets]
     if: ${{ always() && !cancelled() && needs.detect-draft-release.result == 'success' && (needs.upload-assets.result == 'success' || needs.upload-assets.result == 'skipped') }}
     permissions: {}
-    uses: nozomiishii/config/.github/workflows/release-please.yaml@b1a8fd07cbda6793bd33a389dc1fe55ea2af0706 # v1.6.0
+    uses: nozomiishii/config/.github/workflows/_release-please.yaml@9360725a2c902a80f857fa7d2168ebdf279a1da9 # v1.7.0
     with:
       skip-github-release: true
     secrets:
